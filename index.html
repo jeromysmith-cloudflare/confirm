@@ -19,6 +19,21 @@
     .ok { color: #0a7; }
     .err { color: #c33; }
     .hide { display:none; }
+    .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -55,6 +70,17 @@
   ></textarea>
 </div>
 
+<div id="reassignSection" hidden>
+  <label class="checkbox-row" for="reassignJob">
+    <input
+      type="checkbox"
+      id="reassignJob"
+      name="reassignJob"
+    />
+    Reassign Job
+  </label>
+</div>      
+
       <button type="submit">Submit</button>
       <div id="status" class="muted"></div>
     </form>
@@ -66,6 +92,13 @@
     const qp = new URLSearchParams(location.search);
     const caseId = qp.get("id") || qp.get("case") || "";
     const sig = qp.get("sig") || "";
+
+    const variant = (qp.get("v") || "tps").toUpperCase();
+    const isSSS = variant === "SSS";
+
+$("reassignSection").hidden = !isSSS;
+$("reassignJob").checked = false;
+$("reassignJob").disabled = !isSSS;
 
     $("caseId").value = caseId;
     $("sig").value = sig;
@@ -226,16 +259,15 @@ $("resourceId").addEventListener("change", updateScheduleRequirements);
       $("status").className = "muted";
 
       const payload = {
-        caseId: $("caseId").value,
-        sig: $("sig").value,
-        resourceId: $("resourceId").value,
-        date: $("date").value,
-        time: $("time").value,
-        variant: (
-    new URLSearchParams(window.location.search).get("v") || "tps"
-  ).toUpperCase(),
-        notes: $("notes").value || ""
-      };
+  caseId: $("caseId").value,
+  sig: $("sig").value,
+  resourceId: $("resourceId").value,
+  date: $("date").value,
+  time: $("time").value,
+  variant: variant,
+  notes: $("notes").value || "",
+  reassignJob: isSSS && $("reassignJob").checked
+};
 
       try {
         const r = await fetch("/api/submit", {
