@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
     // Normalize (support both old + new client payloads)
     const normalized = {
       caseId: payload.caseId,
-      variant: payload.variant ?? "TPS",
+      variant: String(payload.variant ?? "TPS").toUpperCase(),
       resourceId: payload.resourceId,
 
       // Old names preferred, fallback to new names
@@ -23,9 +23,14 @@ export async function onRequestPost({ request, env }) {
       notes: payload.notes ?? "",
       sig: payload.sig ?? "",
 
+      // Reassign Job - SSS only
+      reassignJob:
+        String(payload.variant ?? "TPS").toUpperCase() === "SSS" &&
+        payload.reassignJob === true,
+
       // Always set server-side
       submittedAt: new Date().toISOString()
-    };
+          };
 
 //Removing and replacing with skipScheduling to allow for NWP > Accept.       
 //const isAmDispatch = normalized.resourceId === "AM_DISPATCH";
