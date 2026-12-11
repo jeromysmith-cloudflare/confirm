@@ -26,9 +26,11 @@ export async function onRequestPost({ request, env }) {
       // Reassign Job - SSS only
       reassignJob:
       (
-      String(payload.variant ?? "TPS").toUpperCase() === "SSS" &&
-      payload.reassignJob === true
-      ) ? "true" : "false",
+    ["SSS", "SME"].includes(
+      String(payload.variant ?? "TPS").toUpperCase()
+    ) &&
+    payload.reassignJob === true
+    ) ? "true" : "false",
 
       // Always set server-side
       submittedAt: new Date().toISOString()
