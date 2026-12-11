@@ -94,11 +94,19 @@
     const sig = qp.get("sig") || "";
 
     const variant = (qp.get("v") || "tps").toUpperCase();
-    const isSSS = variant === "SSS";
 
-$("reassignSection").hidden = !isSSS;
-$("reassignJob").checked = false;
-$("reassignJob").disabled = !isSSS;
+    /*
+    const isSSS = variant === "SSS";
+    $("reassignSection").hidden = !isSSS;
+    $("reassignJob").checked = false;
+    $("reassignJob").disabled = !isSSS;
+    */
+
+    //Flag to show or hide Reassign button
+    const canReassign = ["SSS", "SME"].includes(variant);
+    $("reassignSection").hidden = !canReassign;
+    $("reassignJob").checked = false;
+    $("reassignJob").disabled = !canReassign;
 
     $("caseId").value = caseId;
     $("sig").value = sig;
