@@ -274,7 +274,7 @@ $("resourceId").addEventListener("change", updateScheduleRequirements);
   time: $("time").value,
   variant: variant,
   notes: $("notes").value || "",
-  reassignJob: isSSS && $("reassignJob").checked
+  reassignJob: canReassign && $("reassignJob").checked
 };
 
       try {
@@ -283,7 +283,7 @@ $("resourceId").addEventListener("change", updateScheduleRequirements);
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-
+        
         const out = await r.json().catch(() => ({}));
 
         if (!r.ok) {
