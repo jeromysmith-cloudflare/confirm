@@ -58,7 +58,10 @@
   </div>
   <div>
     <label for="time">Time</label>
-      <input id="time" name="time" type="time" step="900" required />
+   <!--   <input id="time" name="time" type="time" step="900" required />//-->
+    <select id="time" name="time" required>
+  <option value="">Select time...</option>
+</select>
   </div>
 </div>
 
@@ -118,6 +121,23 @@
       $("caseBanner").textContent = `Case: ${caseId}`;
     }
 
+// Populate time options in 15-minute increments
+for (let h = 0; h < 24; h++) {
+  for (let m = 0; m < 60; m += 15) {
+    const opt = document.createElement("option");
+
+    opt.value =
+      String(h).padStart(2, "0") + ":" +
+      String(m).padStart(2, "0");
+
+    opt.textContent =
+      (h % 12 || 12) + ":" +
+      String(m).padStart(2, "0") +
+      (h < 12 ? " AM" : " PM");
+
+    $("time").appendChild(opt);
+  }
+}    
 // Populate resources from Worker
 async function loadResources() {
   try {
